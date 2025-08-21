@@ -1,0 +1,127 @@
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname G4_RT_EXT
+!
+!
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX1524F21Z-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ ip address 192.168.40.17 255.255.255.240
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ ip address 192.168.40.129 255.255.255.128
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ ip address 192.168.40.1 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface Serial0/0/0
+ ip address 192.168.100.254 255.255.255.252
+ clock rate 2000000
+!
+interface Serial0/0/1
+ no ip address
+ clock rate 2000000
+!
+interface FastEthernet0/1/0
+ switchport mode access
+!
+interface FastEthernet0/1/1
+ switchport mode access
+!
+interface FastEthernet0/1/2
+ switchport mode access
+!
+interface FastEthernet0/1/3
+ switchport mode access
+!
+interface Serial0/2/0
+ ip address 192.168.100.145 255.255.255.252
+ clock rate 2000000
+!
+interface Serial0/2/1
+ ip address 192.168.100.142 255.255.255.252
+ clock rate 2000000
+!
+interface Serial0/3/0
+ ip address 192.168.100.158 255.255.255.252
+ clock rate 2000000
+!
+interface Serial0/3/1
+ ip address 192.168.0.2 255.255.255.252
+ clock rate 2000000
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router rip
+ version 2
+ passive-interface GigabitEthernet0/0
+ passive-interface GigabitEthernet0/1
+ passive-interface GigabitEthernet0/2
+ network 192.168.0.0
+ network 192.168.40.0
+ network 192.168.100.0
+!
+ip classless
+ip route 192.168.40.32 255.255.255.224 192.168.40.2 
+ip route 192.168.40.128 255.255.255.128 192.168.40.2 5
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
+
